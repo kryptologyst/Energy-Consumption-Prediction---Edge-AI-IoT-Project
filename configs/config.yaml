@@ -1,0 +1,67 @@
+# Default configuration for Energy Consumption Prediction
+defaults:
+  - device: cpu
+  - quant: fp32
+  - comms: local
+
+# Model configuration
+model:
+  name: "energy_lstm"
+  type: "lstm"
+  input_size: 1
+  hidden_size: 32
+  num_layers: 1
+  dropout: 0.1
+  sequence_length: 30
+
+# Training configuration
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: "adam"
+  loss: "mse"
+  validation_split: 0.2
+  early_stopping:
+    patience: 10
+    monitor: "val_loss"
+
+# Data configuration
+data:
+  window_size: 30
+  prediction_horizon: 1
+  normalize: true
+  synthetic:
+    days: 500
+    noise_level: 0.2
+    seasonal_period: 30
+
+# Edge deployment configuration
+edge:
+  target_device: "cpu"  # cpu, gpu, tpu, mcu
+  quantization:
+    enabled: false
+    method: "int8"  # int8, int4, dynamic
+  pruning:
+    enabled: false
+    sparsity: 0.5
+  optimization:
+    optimize_for_latency: true
+    optimize_for_memory: true
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - "mse"
+    - "mae"
+    - "rmse"
+    - "mape"
+  latency_target_ms: 10
+  memory_target_mb: 50
+  energy_target_mj: 1.0
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/energy_prediction.log"

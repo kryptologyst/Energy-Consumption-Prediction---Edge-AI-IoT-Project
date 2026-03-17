@@ -1,0 +1,35 @@
+# Communication configuration
+communication:
+  protocol: "mqtt"  # mqtt, websocket, grpc, opcua
+  
+# MQTT settings
+mqtt:
+  broker: "localhost"
+  port: 1883
+  username: null
+  password: null
+  topics:
+    energy_data: "energy/consumption"
+    predictions: "energy/predictions"
+    alerts: "energy/alerts"
+  qos: 1
+  retain: false
+  
+# WebSocket settings
+websocket:
+  host: "localhost"
+  port: 8765
+  path: "/ws"
+  
+# Data streaming settings
+streaming:
+  buffer_size: 1000
+  batch_size: 1
+  frequency_hz: 1.0
+  compression: false
+  
+# Security settings
+security:
+  tls_enabled: false
+  certificate_path: null
+  key_path: null
